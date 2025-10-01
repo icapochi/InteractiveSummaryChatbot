@@ -3,9 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Skype-Style Call Interface</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f0f0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            overflow: hidden;
+        }
+        .call-container {
+            width: 90%;
+            max-width: 800px;
+            height: 80vh;
+            background-color: #000;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+        .call-header {
+            background-color: #0078d7;
+            color: white;
+            padding: 15px 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .call-body {
+            padding: 20px;
+            background-color: #111;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.5em;
+        }
+        .call-footer {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            background-color: #0078d7;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1em;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 120, 215, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 120, 215, 0.4);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+    </style>
 </head>
 <body>
-    <h1>Hello, World!</h1>
+    <div class="call-container">
+        <div class="call-header">Skype Call</div>
+        <div class="call-body">Calling a colleague...</div>
+    </div>
+
+    <div class="call-footer">
+        <button class="btn" onclick="connectTo('port-1')">Port 1</button>
+        <button class="btn" onclick="connectTo('port-2')">Port 2</button>
+        <button class="btn" onclick="connectTo('port-3')">Port 3</button>
+    </div>
+
+    <script>
+        function connectTo(port) {
+            const url = `http://localhost:8080/connect/${port}`;
+            fetch(url, { method: 'POST' })
+                .then(response => {
+                    if (response.ok) {
+                        alert(`Connected to ${port}!`);
+                        document.querySelector('.call-body').innerText = `Connected to ${port} - Waiting for response...`;
+                    } else {
+                        alert(`Failed to connect to ${port}.`);
+                    }
+                })
+                .catch(err => {
+                    alert(`Error: ${err.message}`);
+                });
+        }
+    </script>
 </body>
 </html>
