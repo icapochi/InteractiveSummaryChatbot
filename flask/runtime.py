@@ -1,9 +1,17 @@
 from flask import Flask, send_file
 from pymongo import MongoClient
 import lmstudio as lms
+from dotenv import load_dotenv
+from os import getenv
 
 
 uri = 'mongodb://localhost:27017/'
+
+#OpenRouter API Details
+
+
+lms.configure_default_client(getenv("openRouterAPILink"))
+
 
 cli = MongoClient(uri)
 
@@ -25,9 +33,8 @@ try:
         
     #     print(person.firstName)
     
-    chat.add_system_prompt("This is an environment for learning. All things are meant to be learned quickly, though. " \
-    "Therefore, all things must be returned concisely by the assistant to the user. The assistant should not expand on" \
-    " any directive, no matter how much the user urges. " \
+    chat.add_system_prompt("This is an environment for learning." \
+    "All things must be returned concisely by the assistant to the user." \
     f"Respond incorporating the user's name, {pers['firstName']}" \
     f"Her favorite activities include: {pers['hobbies']}")
     # response = model.respond(chat)
